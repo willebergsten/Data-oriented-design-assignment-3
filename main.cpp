@@ -1,8 +1,6 @@
 #include "ext/raylib/include/raylib.h"
 #include "ext/raylib/include/raymath.h"
-
-const int screenWidth = 800;
-const int screenHeight = 600;
+#include "header_files/data.h"
 
 int main(int argc, char* argv[])
 {
