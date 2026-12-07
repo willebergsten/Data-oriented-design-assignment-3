@@ -1,6 +1,4 @@
 #pragma once
+#include "data.h"
 
-struct InputData;
-struct ShipData;
-
-void HandleInput(const InputData& input, ShipData& ship);
+void HandleInput(inputData& input);

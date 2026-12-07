@@ -16,5 +16,5 @@
 
 ## Which fields each system has
 * The Physics system needs the positions, velocity, rotation and accelaration. 
-* The Drawing system needs the position, texture(PNG), siza and rotation.
+* The Drawing system needs the position, texture(PNG), scale and rotation.
 * The Collision system needs the position and radius.

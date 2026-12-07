@@ -1,6 +1,6 @@
 #pragma once
-#include "../ext/raylib/include/raylib.h"
 #include "data.h"
 
+void StartingPlane(PhysicsData& data, int count);
 void UpdatePhysics(PhysicsData* data, int count, float timeStep);
-void HandleInput(const inputData& input, shipData& ship);
+void ShipThrust(PhysicsData& data, inputData& input);

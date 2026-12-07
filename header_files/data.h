@@ -7,34 +7,34 @@ const int screenHeight = 600;
 const int shipCount = 1;
 const int asteroidCount = 7;
 const int bulletCount = 7;
-const int maxEntities = shipCount + asteroidCount + bulletCount;
+const int allEntities = shipCount + asteroidCount + bulletCount;
 
 struct inputData
 {
-    bool thrust = false;
-    float steer = 0.0f;
-    bool hyperspace = false;
-    bool shoot = false;
+    float thrust;
+    float steer;
+    bool hyperspace;
+    bool shoot;
 };
 
 struct shipData
 {
-    
+
 };
 
 struct PhysicsData
 {
-    Vector2 position[maxEntities]{};
-    Vector2 velocity[maxEntities]{};
-    Vector2 acceleration[maxEntities]{};
-    float rotation[maxEntities]{};
-    float angularVelocity[maxEntities]{};
-    float radius[maxEntities]{};
+    Vector2 position[allEntities]{};
+    Vector2 velocity[allEntities]{};
+    Vector2 acceleration[allEntities]{};
+    float rotation[allEntities]{};
+    float angularVelocity[allEntities]{};
+    float radius[allEntities]{};
 };
 
 struct renderData
 {
-    float scale[maxEntities]{};
-    Texture2D shipTexture{};
-    Texture2D asteroidTexture{};
+    float scale[allEntities]{};
+    Texture2D shipTexture = LoadTexture("data/sprites/ship.png");
+    Texture2D asteroidTexture = LoadTexture("data/sprites/asteroid.png");
 };
