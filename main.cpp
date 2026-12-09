@@ -20,6 +20,8 @@ int main(int argc, char* argv[])
     while (!WindowShouldClose())
     {
         HandleInput(input);
+        ShipThrust(data, input, data.timeStep);
+        UpdatePhysics(&data, allEntities, data.timeStep);
 
         BeginDrawing();
         ClearBackground(BLACK);

@@ -1,17 +1,11 @@
 {
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
     "version": "2.0.0",
     "tasks": [
         {
             "label": "Build asteroids",
-            "command": "C:\\msys64\\msys2_shell.cmd",
-            "args": [
-                "-ucrt64",
-                "-defterm",
-                "-no-start",
-                "-here",
-                "-c",
-                "mkdir -p bin && g++ main.cpp c++/input.cpp c++/draw.cpp c++/physics.cpp c++/collision.cpp -o bin/asteroids.exe -Iheader_files -Iext/raylib/include -Lext/raylib/lib -lraylib -lopengl32 -lgdi32 -lwinmm -static"
-            ],
+            "command": "g++ main.cpp c++/input.cpp c++/draw.cpp c++/physics.cpp c++/collision.cpp -o bin/asteroids -Iheader_files -Iext/raylib/include -lraylib -lm -lX11 -ldl -lrt -pthread",
             "type": "shell",
             "options": {
                 "cwd": "${workspaceFolder}"

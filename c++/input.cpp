@@ -1,12 +1,12 @@
-#include "input.h"
+#include "../header_files/input.h"
 
-static float GetThrustInput()
+static bool GetThrustInput()
 {
     if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W))
     {
-        return 1.0f;
+        return true;
     }
-    return 0.0f;
+    return false;
 }
 
 static float GetSteerInput()
