@@ -1,37 +1,58 @@
-#include "ext/raylib/include/raylib.h"
-#include "ext/raylib/include/raymath.h"
-#include "header_files/data.h"
-#include "header_files/draw.h"
-#include "header_files/input.h"
-#include "header_files/physics.h"
+#include "game.h"
+#include "input.h"
+#include "physics.h"
+#include "collision.h"
+#include "ship.h"
+#include "asteroid.h"
+#include "bullet.h"
 
-int main(int argc, char* argv[])
+int main()
 {
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(screenWidth, screenHeight, "Asteroids");
     SetTargetFPS(60);
 
-    PhysicsData data{};
-    renderData render{};
-    inputData input{};
+    GameData game = {};
+    InputData input = {};
+    InitializeShipTexture();
+    InitializeAsteroidTexture();
+    InitializeGame(game);
 
-    StartingPlane(data, allEntities);
-
+    bool win = false;
     while (!WindowShouldClose())
     {
-        HandleInput(input);
-        ShipThrust(data, input, data.timeStep);
-        UpdatePhysics(&data, allEntities, data.timeStep);
+        if (!win)
+        {
+            float dt = GetFrameTime();
+            HandleInput(input);
+            UpdatePhysics(game, input, dt);
+            CheckCollisions(game);
+
+            win = true;
+            for (int i = 0; i < asteroidCapacity; ++i)
+                if (game.asteroids.items[i].alive) win = false;
+        }
 
         BeginDrawing();
         ClearBackground(BLACK);
-        draw(data, render, shipCount);
-
+        if (win)
+        {
+            const char* message = "YOU WIN!";
+            int width = MeasureText(message, 40);
+            DrawText(message, (screenWidth - width) / 2,
+                     (screenHeight - 40) / 2, 40, WHITE);
+        }
+        else
+        {
+            DrawShip(game.ship);
+            DrawAsteroids(game.asteroids);
+            DrawBullets(game.bullets);
+        }
         EndDrawing();
     }
 
-    UnloadTexture(render.shipTexture);
-    UnloadTexture(render.asteroidTexture);
+    UnloadShipTexture();
+    UnloadAsteroidTexture();
     CloseWindow();
     return 0;
 }

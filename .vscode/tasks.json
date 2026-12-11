@@ -5,10 +5,35 @@
     "tasks": [
         {
             "label": "Build asteroids",
-            "command": "g++ main.cpp c++/input.cpp c++/draw.cpp c++/physics.cpp c++/collision.cpp -o bin/asteroids -Iheader_files -Iext/raylib/include -lraylib -lm -lX11 -ldl -lrt -pthread",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-pedantic",
+                "main.cpp",
+                "input.cpp",
+                "physics.cpp",
+                "collision.cpp",
+                "ship.cpp",
+                "asteroid.cpp",
+                "bullet.cpp",
+                "-o",
+                "bin/asteroids.exe",
+                "-Iext/raylib/include",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-lraylib",
+                "-lglfw3",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
             "type": "shell",
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
             },
             "group": {
                 "kind": "build",

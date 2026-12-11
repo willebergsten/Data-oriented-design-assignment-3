@@ -8,10 +8,16 @@
             "name": "Debug asteroids",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/bin/asteroids",
+            "program": "${workspaceFolder}/bin/asteroids.exe",
             "args": [],
             "cwd": "${workspaceFolder}/bin",
-            "environment": [],
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            ],
+            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
             "MIMode": "gdb",
             "preLaunchTask": "Build asteroids",
             "setupCommands": [
